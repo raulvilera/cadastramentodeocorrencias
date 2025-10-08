@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>2025 - Cadastro de Ocorrências</title>
+
+    <style>
+        :root {
+            --orange: #F58220;
+            --teal: #00A8A8;
+            --yellow: #FFD54F;
+            --dark: #001f3f;
+            --dark-2: #003366;
+            --muted: #f5f5f5;
+            --text: #222;
+            --card-bg: #ffffff;
+            --shadow: 0 4px 6px rgba(0,0,0,0.07);
+            --shadow-lg: 0 10px 25px rgba(0,0,0,0.1);
+            --radius: 10px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(180deg, var(--muted) 0%, #efefef 100%);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* Container principal */
+        .app-shell {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Tela de login */
+        .login-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background: linear-gradient(135deg, var(--dark) 0%, var(--dark-2) 100%);
+            padding: 20px;
+        }
+
+        /* Logo circular */
+        .school-logo {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            border: 3px solid rgba(255, 255, 255, 0.15);
+            background: linear-gradient(135deg, var(--yellow), var(--orange));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+        }
+
+        .school-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* Card de login */
+        .login-card {
+            width: 100%;
+            max-width: 420px;
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-lg);
+            padding: 32px;
+            text-align: center;
+            position: relative;
+            z-index: 5;
+        }
+
+        .login-card h2 {
+            color: var(--dark);
+            margin-bottom: 12px;
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .login-card p {
+            color: #555;
+            font-size: 14px;
+            margin-bottom: 24px;
+        }
+
+        /* Estilos de formulário */
+        .form-group {
+            margin-bottom: 18px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            color: var(--dark-2);
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 15px;
+            background: #fff;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--teal);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(0, 168, 168, 0.1);
+        }
+
+        .login-btn {
+            margin-top: 12px;
+            width: 100%;
+            padding: 12px 16px;
+            border-radius: 8px;
+            background: linear-gradient(90deg, var(--teal), var(--orange));
+            border: none;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            font-size: 15px;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .login-btn:active {
+            transform: translateY(0);
+        }
+
+        /* Cabeçalho */
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 24px;
+            background: linear-gradient(135deg, var(--dark) 0%, var(--dark-2) 100%);
+            color: white;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header .brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .header .brand img {
+            width: 50px;
+            height: 50px;
+            border-radius: 8px;
+            object-fit: cover;
+            border: 3px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .header h1 {
+            font-size: 18px;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .header .subtitle {
+            font-size: 12px;
+            opacity: 0.85;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logout-btn {
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            background: transparent;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 13px;
+        }
+
+        .logout-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Layout principal */
+        .main {
+            display: flex;
+            gap: 24px;
+            padding: 24px;
+            align-items: flex-start;
+            flex: 1;
+        }
+
+        /* Painéis */
+        .panel {
+            border-radius: var(--radius);
+            padding: 24px;
+            box-shadow: var(--shadow);
+            flex: 1;
+            min-width: 320px;
+            transition: var(--transition);
+        }
+
+        /* Painel GESTÃO - fundo azul */
+        #gestaoPanel {
+            background: linear-gradient(135deg, #1a3a6e 0%, #2c5282 100%);
+        }
+
+        #gestaoPanel .title {
+            background: linear-gradient(90deg, var(--teal), var(--orange));
+            color: white;
+            padding: 14px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 700;
+            margin-bottom: 20px;
+            font-size: 16px;
+            box-shadow: var(--shadow);
+        }
+
+        #gestaoPanel .form-group label {
+            color: white;
+            font-weight: 700;
+        }
+
+        #gestaoPanel .form-group input,
+        #gestaoPanel .form-group select,
+        #gestaoPanel .form-group textarea {
+            background-color: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 12px 14px;
+            transition: var(--transition);
+        }
+
+        #gestaoPanel .form-group input:focus,
+        #gestaoPanel .form-group select:focus,
+        #gestaoPanel .form-group textarea:focus {
+            border-color: var(--teal);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(0, 168, 168, 0.1);
+        }
+
+        /* Painel PROFESSOR - fundo degradê */
+        #professorPanel {
+            background: linear-gradient(135deg, var(--teal) 0%, var(--orange) 100%);
+        }
+
+        #professorPanel .title {
+            background: linear-gradient(90deg, var(--dark), var(--dark-2));
+            color: white;
+            padding: 14px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 700;
+            margin-bottom: 20px;
+            font-size: 16px;
+            box-shadow: var(--shadow);
+        }
+
+        #professorPanel .form-group label {
+            color: white;
+            font-weight: 700;
+        }
+
+        #professorPanel .form-group input,
+        #professorPanel .form-group select,
+        #professorPanel .form-group textarea {
+            background-color: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 12px 14px;
+            transition: var(--transition);
+        }
+
+        #professorPanel .form-group input:focus,
+        #professorPanel .form-group select:focus,
+        #professorPanel .form-group textarea:focus {
+            border-color: var(--orange);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(245, 130, 32, 0.1);
+        }
+
+        /* Checkboxes no painel do professor */
+        #professorPanel .checkbox-group label {
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 8px 12px;
+            border-radius: 6px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition);
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        #professorPanel .checkbox-group label:hover {
+            background-color: white;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        /* Layout dos campos */
+        .form-row {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .form-field {
+            flex: 1;
+            min-width: 160px;
+        }
+
+        .submit-btn {
+            margin-top: 16px;
+            background: linear-gradient(90deg, var(--orange), var(--yellow));
+            color: var(--dark);
+            border: none;
+            padding: 14px 20px;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            width: 100%;
+            font-size: 15px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Mensagens */
+        .message {
+            padding: 14px;
+            border-radius: 8px;
+            margin-top: 16px;
+            display: none;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .message.success {
+            background: linear-gradient(90deg, rgba(0, 168, 168, 0.12), rgba(245, 130, 32, 0.08));
+            color: var(--dark);
+            border-left: 4px solid var(--teal);
+        }
+
+        .message.error {
+            background: #ffefef;
+            color: #8b0000;
+            border-left: 4px solid #ff6b6b;
+        }
+
+        .small-muted {
+            font-size: 13px;
+            color: #666;
+            margin-top: 12px;
+        }
+
+        .section-title {
+            font-weight: 600;
+            margin: 16px 0 8px;
+            font-size: 15px;
+            color: white;
+        }
+
+        /* Responsividade */
+        @media (max-width: 900px) {
+            .main {
+                flex-direction: column;
+                padding: 16px;
+                gap: 20px;
+            }
+
+            .login-card {
+                width: 100%;
+                padding: 24px;
+            }
+
+            .school-logo {
+                width: 70px;
+                height: 70px;
+                right: 16px;
+                top: 16px;
+            }
+
+            .header {
+                padding: 14px 20px;
+                flex-wrap: wrap;
+                gap: 12px;
+            }
+
+            .header .brand img {
+                width: 44px;
+                height: 44px;
+            }
+
+            .header h1 {
+                font-size: 16px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .login-container {
+                padding: 16px;
+            }
+
+            .login-card {
+                padding: 20px;
+            }
+
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+            }
+
+            .user-info {
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            .form-row {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .form-field {
+                min-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Tela de Login -->
+    <div id="loginScreen" class="login-container">
+        <div class="school-logo" title="Logo da escola">
+            <img src="download.jpg" alt="Logo da escola">
+        </div>
+
+        <div class="login-card" role="region" aria-label="Formulário de login">
+            <h2>2025 - Cadastro de Ocorrências</h2>
+            <p>Entre com sua conta para acessar o sistema (gestão / professor)</p>
+
+            <div class="form-group">
+                <label for="email">E-mail:</label>
+                <input id="email" type="email" placeholder="Digite seu e-mail" autocomplete="username">
+            </div>
+            <div class="form-group">
+                <label for="password">Senha:</label>
+                <input id="password" type="password" placeholder="Digite sua senha" autocomplete="current-password">
+            </div>
+
+            <button class="login-btn" id="btnLogin">Entrar</button>
+            <div class="small-muted">Conta demo: <strong>gestao@escola.com / gestao123</strong> ou <strong>professor@escola.com / prof123</strong></div>
+        </div>
+    </div>
+
+    <!-- Aplicação Principal -->
+    <div id="app" class="app-shell" style="display:none;">
+        <header class="header">
+            <div class="brand">
+                <img src="download.jpg" alt="Logo">
+                <div>
+                    <h1>2025 - Cadastro de Ocorrências</h1>
+                    <div class="subtitle">Sistema de registro escolar</div>
+                </div>
+            </div>
+            <div class="user-info">
+                <div id="userName">Usuário</div>
+                <button class="logout-btn" id="btnLogout">Sair</button>
+            </div>
+        </header>
+
+        <main class="main">
+            <!-- Painel de Gestão -->
+            <section id="gestaoPanel" class="panel" style="display:none;">
+                <div class="title">CADASTRO DE OCORRÊNCIAS - GESTÃO</div>
+
+                <div class="form-row">
+                    <div class="form-field">
+                        <label for="serieSelect">SÉRIE / TURMA:</label>
+                        <select id="serieSelect"><option value="">Carregando turmas...</option></select>
+                    </div>
+                    <div class="form-field">
+                        <label for="alunoSelect">ALUNO:</label>
+                        <select id="alunoSelect"><option value="">Selecione a turma primeiro</option></select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-field">
+                        <label for="professorSelect">PROFESSOR:</label>
+                        <select id="professorSelect"><option value="">Carregando professores...</option></select>
+                    </div>
+                    <div class="form-field">
+                        <label for="raField">RA:</label>
+                        <input id="raField" readonly placeholder="Registro Acadêmico (será preenchido automaticamente)">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-field">
+                        <label for="disciplinaField">DISCIPLINA:</label>
+                        <input id="disciplinaField" placeholder="Disciplina">
+                    </div>
+                    <div class="form-field">
+                        <label for="classificacao">CLASSIFICAÇÃO:</label>
+                        <select id="classificacao">
+                            <option value="">Selecione</option>
+                            <option value="OCORRÊNCIA">OCORRÊNCIA</option>
+                            <option value="SUSPENSÃO">SUSPENSÃO</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row" id="suspensionField" style="display:none;">
+                    <div class="form-field">
+                        <label for="dataRetorno">DATA DE RETORNO:</label>
+                        <input id="dataRetorno" type="date">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="descricao">DESCRIÇÃO:</label>
+                    <textarea id="descricao" placeholder="Descreva a ocorrência..."></textarea>
+                </div>
+
+                <button class="submit-btn" id="btnCadastrar">Cadastrar Ocorrência (Gestão)</button>
+                <div id="gestaoMessage" class="message success" style="display:none;">OCORRÊNCIA REGISTRADA COM SUCESSO</div>
+                <div id="gestaoError" class="message error" style="display:none;"></div>
+            </section>
+
+            <!-- Painel do Professor -->
+            <section id="professorPanel" class="panel" style="display:none;">
+                <div class="title">REGISTRO DE OCORRÊNCIAS - PROFESSOR</div>
+
+                <div class="form-row">
+                    <div class="form-field">
+                        <label for="professorNomeSelect">NOME DO PROFESSOR:</label>
+                        <select id="professorNomeSelect"><option value="">Carregando professores...</option></select>
+                    </div>
+                    <div class="form-field">
+                        <label for="professorTurmaSelect">TURMA:</label>
+                        <select id="professorTurmaSelect"><option value="">Carregando turmas...</option></select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-field">
+                        <label for="alunoOcorrenciaSelect">ALUNO ENVOLVIDO:</label>
+                        <select id="alunoOcorrenciaSelect"><option value="">Selecione a turma</option></select>
+                    </div>
+                    <div class="form-field">
+                        <label for="dataOcorrencia">DATA DA OCORRÊNCIA:</label>
+                        <input id="dataOcorrencia" type="date">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="section-title">TIPO DE IRREGULARIDADE</div>
+                    <div class="checkbox-group">
+                        <label><input type="checkbox" name="irregularidades" value="Indisciplina"> Indisciplina</label>
+                        <label><input type="checkbox" name="irregularidades" value="Uso de celular"> Uso de celular</label>
+                        <label><input type="checkbox" name="irregularidades" value="Conversa paralela"> Conversa paralela</label>
+                        <label><input type="checkbox" name="irregularidades" value="Agressão verbal"> Agressão verbal</label>
+                        <label><input type="checkbox" name="irregularidades" value="Agressão física"> Agressão física</label>
+                        <label><input type="checkbox" name="irregularidades" value="Danos ao patrimônio"> Danos ao patrimônio</label>
+                        <label><input type="checkbox" name="irregularidades" value="Outros"> Outros</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="descricaoOcorrencia">DESCRIÇÃO DA OCORRÊNCIA</label>
+                    <textarea id="descricaoOcorrencia" placeholder="Descreva detalhadamente a ocorrência..."></textarea>
+                </div>
+
+                <button class="submit-btn" id="btnRegistrarProfessor">Registrar Ocorrência (Professor)</button>
+                <div id="profMessage" class="message success" style="display:none;">OCORRÊNCIA REGISTRADA COM SUCESSO</div>
+                <div id="profError" class="message error" style="display:none;"></div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        // Configuração
+        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwRngxphGcqlyMCf25VAgqlVOkVJIVH5rSFLinI8oVYB-l1HZzXoaFQjyspPDzESbuB/exec';
+
+        // Elementos principais
+        const loginScreen = document.getElementById('loginScreen');
+        const app = document.getElementById('app');
+        const gestaoPanel = document.getElementById('gestaoPanel');
+        const professorPanel = document.getElementById('professorPanel');
+
+        // Elementos de login/logout
+        const btnLogin = document.getElementById('btnLogin');
+        const btnLogout = document.getElementById('btnLogout');
+        const userNameEl = document.getElementById('userName');
+
+        // Elementos do painel de gestão
+        const serieSelect = document.getElementById('serieSelect');
+        const alunoSelect = document.getElementById('alunoSelect');
+        const professorSelect = document.getElementById('professorSelect');
+        const raField = document.getElementById('raField');
+        const disciplinaField = document.getElementById('disciplinaField');
+        const classificacao = document.getElementById('classificacao');
+        const dataRetorno = document.getElementById('dataRetorno');
+        const descricao = document.getElementById('descricao');
+        const btnCadastrar = document.getElementById('btnCadastrar');
+        const gestaoMessage = document.getElementById('gestaoMessage');
+        const gestaoError = document.getElementById('gestaoError');
+
+        // Elementos do painel do professor
+        const professorNomeSelect = document.getElementById('professorNomeSelect');
+        const professorTurmaSelect = document.getElementById('professorTurmaSelect');
+        const alunoOcorrenciaSelect = document.getElementById('alunoOcorrenciaSelect');
+        const dataOcorrencia = document.getElementById('dataOcorrencia');
+        const descricaoOcorrencia = document.getElementById('descricaoOcorrencia');
+        const btnRegistrarProfessor = document.getElementById('btnRegistrarProfessor');
+        const profMessage = document.getElementById('profMessage');
+        const profError = document.getElementById('profError');
+
+        // Cache de dados
+        let CLASSES = [];
+        let TEACHERS = [];
+        const STUDENTS_CACHE = {};
+
+        // Funções de interface
+        function showGestaoInterface(email) {
+            loginScreen.style.display = 'none';
+            app.style.display = 'block';
+            gestaoPanel.style.display = 'block';
+            professorPanel.style.display = 'none';
+            userNameEl.textContent = email;
+        }
+
+        function showProfessorInterface(email) {
+            loginScreen.style.display = 'none';
+            app.style.display = 'block';
+            gestaoPanel.style.display = 'none';
+            professorPanel.style.display = 'block';
+            userNameEl.textContent = email;
+        }
+
+        function logout() {
+            loginScreen.style.display = 'flex';
+            app.style.display = 'none';
+            document.getElementById('email').value = '';
+            document.getElementById('password').value = '';
+        }
+
+        // Controle do campo de suspensão
+        function toggleSuspensionField() {
+            const suspensionField = document.getElementById('suspensionField');
+            suspensionField.style.display = classificacao.value === 'SUSPENSÃO' ? 'flex' : 'none';
+        }
+
+        // Carregamento de dados
+        async function fetchClasses() {
+            try {
+                const url = `${SCRIPT_URL}?endpoint=classes`;
+                const response = await fetch(url, { method: 'GET', mode: 'cors' });
+                const data = await response.json();
+                
+                if (data.status === 'success' && Array.isArray(data.classes)) {
+                    CLASSES = data.classes;
+                    populateClassSelects();
+                } else {
+                    console.error('Erro ao buscar turmas', data);
+                    populateClassSelects(true);
+                }
+            } catch (error) {
+                console.error('Erro fetchClasses', error);
+                populateClassSelects(true);
+            }
+        }
+
+        function populateClassSelects(error = false) {
+            serieSelect.innerHTML = '';
+            professorTurmaSelect.innerHTML = '';
+            
+            const defaultOption = document.createElement('option');
+            defaultOption.value = '';
+            defaultOption.textContent = error ? 'Erro ao carregar turmas' : 'Selecione a turma';
+            
+            serieSelect.appendChild(defaultOption);
+            professorTurmaSelect.appendChild(defaultOption.cloneNode(true));
+
+            if (!error && CLASSES.length) {
+                CLASSES.forEach(turma => {
+                    const option = document.createElement('option');
+                    option.value = turma;
+                    option.textContent = turma;
+                    serieSelect.appendChild(option);
+                    professorTurmaSelect.appendChild(option.cloneNode(true));
+                });
+            }
+            
+            // Reset dos selects de alunos
+            alunoSelect.innerHTML = '<option value="">Selecione a turma primeiro</option>';
+            alunoOcorrenciaSelect.innerHTML = '<option value="">Selecione a turma primeiro</option>';
+        }
+
+        async function fetchTeachers() {
+            try {
+                const url = `${SCRIPT_URL}?endpoint=teachers`;
+                const response = await fetch(url, { method: 'GET', mode: 'cors' });
+                const data = await response.json();
+                
+                if (data.status === 'success' && Array.isArray(data.teachers)) {
+                    TEACHERS = data.teachers;
+                    populateTeachers();
+                } else {
+                    console.error('Erro ao buscar professores', data);
+                    populateTeachers(true);
+                }
+            } catch (error) {
+                console.error('Erro fetchTeachers', error);
+                populateTeachers(true);
+            }
+        }
+
+        function populateTeachers(error = false) {
+            professorSelect.innerHTML = '';
+            professorNomeSelect.innerHTML = '';
+            
+            const defaultOption = document.createElement('option');
+            defaultOption.value = '';
+            defaultOption.textContent = error ? 'Erro ao carregar professores' : 'Selecione o professor';
+            
+            professorSelect.appendChild(defaultOption);
+            professorNomeSelect.appendChild(defaultOption.cloneNode(true));
+
+            if (!error && TEACHERS.length) {
+                TEACHERS.forEach(teacher => {
+                    const option1 = document.createElement('option');
+                    option1.value = teacher;
+                    option1.textContent = teacher;
+                    
+                    const option2 = option1.cloneNode(true);
+                    
+                    professorSelect.appendChild(option1);
+                    professorNomeSelect.appendChild(option2);
+                });
+            }
+        }
+
+        async function fetchStudentsForClass(turma) {
+            if (!turma) return;
+            
+            if (STUDENTS_CACHE[turma]) {
+                populateStudents(STUDENTS_CACHE[turma]);
+                return;
+            }
+            
+            try {
+                const url = `${SCRIPT_URL}?endpoint=students&turma=${encodeURIComponent(turma)}`;
+                const response = await fetch(url, { method: 'GET', mode: 'cors' });
+                const data = await response.json();
+                
+                if (data.status === 'success' && Array.isArray(data.students)) {
+                    STUDENTS_CACHE[turma] = data.students;
+                    populateStudents(data.students);
+                } else {
+                    console.error('Erro ao buscar alunos', data);
+                    showStudentsError();
+                }
+            } catch (error) {
+                console.error('Erro fetchStudentsForClass', error);
+                showStudentsError();
+            }
+        }
+
+        function populateStudents(students) {
+            alunoSelect.innerHTML = '';
+            alunoOcorrenciaSelect.innerHTML = '';
+            
+            const defaultOption = document.createElement('option');
+            defaultOption.value = '';
+            defaultOption.textContent = 'Selecione o aluno';
+            
+            alunoSelect.appendChild(defaultOption);
+            alunoOcorrenciaSelect.appendChild(defaultOption.cloneNode(true));
+
+            students.forEach(student => {
+                const displayText = student.nome ? 
+                    (student.ra ? `${student.nome} — RA: ${student.ra}` : student.nome) : '';
+                
+                const option = document.createElement('option');
+                option.value = student.nome || '';
+                option.textContent = displayText;
+                
+                if (student.ra) option.dataset.ra = student.ra;
+                
+                alunoSelect.appendChild(option);
+                alunoOcorrenciaSelect.appendChild(option.cloneNode(true));
+            });
+        }
+
+        function showStudentsError() {
+            alunoSelect.innerHTML = '<option value="">Erro ao carregar alunos</option>';
+            alunoOcorrenciaSelect.innerHTML = '<option value="">Erro ao carregar alunos</option>';
+        }
+
+        // Eventos de mudança nos selects
+        alunoSelect.addEventListener('change', (event) => {
+            const selectedOption = event.target.selectedOptions[0];
+            raField.value = selectedOption && selectedOption.dataset.ra ? selectedOption.dataset.ra : '';
+        });
+
+        serieSelect.addEventListener('change', (event) => {
+            const turma = event.target.value;
+            if (turma) {
+                fetchStudentsForClass(turma);
+            } else {
+                alunoSelect.innerHTML = '<option value="">Selecione a turma primeiro</option>';
+                raField.value = '';
+            }
+        });
+
+        professorTurmaSelect.addEventListener('change', (event) => {
+            const turma = event.target.value;
+            if (turma) {
+                fetchStudentsForClass(turma);
+            } else {
+                alunoOcorrenciaSelect.innerHTML = '<option value="">Selecione a turma</option>';
+            }
+        });
+
+        // Envio de dados
+        async function postOccurrence(payload) {
+            try {
+                const response = await fetch(SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'cors',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                return await response.json();
+            } catch (error) {
+                console.error('Erro postOccurrence', error);
+                throw error;
+            }
+        }
+
+        // Cadastrar ocorrência (Gestão)
+        btnCadastrar.addEventListener('click', async () => {
+            gestaoError.style.display = 'none';
+            gestaoMessage.style.display = 'none';
+
+            const aluno = alunoSelect.value;
+            const serie = serieSelect.value;
+            const professor = professorSelect.value;
+            const ra = raField.value;
+            const disciplina = disciplinaField.value;
+            const classific = classificacao.value;
+            const dataRet = dataRetorno.value;
+            const desc = descricao.value.trim();
+
+            // Validação
+            if (!aluno || !serie || !professor || !disciplina || !classific || !desc) {
+                gestaoError.textContent = 'Por favor, preencha todos os campos obrigatórios.';
+                gestaoError.style.display = 'block';
+                return;
+            }
+            
+            if (classific === 'SUSPENSÃO' && !dataRet) {
+                gestaoError.textContent = 'Para suspensão, informe a data de retorno.';
+                gestaoError.style.display = 'block';
+                return;
+            }
+
+            const payload = {
+                sheet: 'cadastro',
+                date: new Date().toISOString(),
+                professor: professor,
+                studentClass: serie,
+                student: aluno,
+                ra: ra,
+                disciplina: disciplina,
+                classificacao: classific,
+                dataRetorno: dataRet,
+                description: desc
+            };
+
+            try {
+                btnCadastrar.disabled = true;
+                btnCadastrar.textContent = 'Enviando...';
+                
+                const response = await postOccurrence(payload);
+                
+                if (response && response.status === 'success') {
+                    gestaoMessage.style.display = 'block';
+                    
+                    // Limpar formulário após sucesso
+                    setTimeout(() => {
+                        gestaoMessage.style.display = 'none';
+                        resetGestaoForm();
+                    }, 1600);
+                } else {
+                    gestaoError.textContent = (response && response.message) ? response.message : 'Erro ao registrar ocorrência.';
+                    gestaoError.style.display = 'block';
+                }
+            } catch (error) {
+                gestaoError.textContent = 'Erro de rede ao enviar. Verifique conexão ou CORS.';
+                gestaoError.style.display = 'block';
+            } finally {
+                btnCadastrar.disabled = false;
+                btnCadastrar.textContent = 'Cadastrar Ocorrência (Gestão)';
+            }
+        });
+
+        function resetGestaoForm() {
+            alunoSelect.value = '';
+            raField.value = '';
+            serieSelect.value = '';
+            professorSelect.value = '';
+            disciplinaField.value = '';
+            classificacao.value = '';
+            dataRetorno.value = '';
+            descricao.value = '';
+            document.getElementById('suspensionField').style.display = 'none';
+        }
+
+        // Registrar ocorrência (Professor)
+        btnRegistrarProfessor.addEventListener('click', async () => {
+            profError.style.display = 'none';
+            profMessage.style.display = 'none';
+
+            const professor = professorNomeSelect.value;
+            const turma = professorTurmaSelect.value;
+            const aluno = alunoOcorrenciaSelect.value;
+            const data = dataOcorrencia.value;
+            const selectedIrregs = Array.from(document.querySelectorAll('input[name="irregularidades"]:checked'))
+                .map(input => input.value);
+            const desc = descricaoOcorrencia.value.trim();
+
+            // Validação
+            if (!professor || !turma || !aluno || !data || selectedIrregs.length === 0 || !desc) {
+                profError.textContent = 'Por favor, preencha todos os campos obrigatórios e selecione ao menos 1 irregularidade.';
+                profError.style.display = 'block';
+                return;
+            }
+
+            const payload = {
+                sheet: 'cadastro',
+                date: data,
+                professor: professor,
+                studentClass: turma,
+                student: aluno,
+                ra: '',
+                disciplina: '',
+                irregularities: selectedIrregs.join('; '),
+                description: desc
+            };
+
+            try {
+                btnRegistrarProfessor.disabled = true;
+                btnRegistrarProfessor.textContent = 'Enviando...';
+                
+                const response = await postOccurrence(payload);
+                
+                if (response && response.status === 'success') {
+                    profMessage.style.display = 'block';
+                    
+                    // Limpar formulário após sucesso
+                    setTimeout(() => {
+                        profMessage.style.display = 'none';
+                        resetProfessorForm();
+                    }, 1400);
+                } else {
+                    profError.textContent = (response && response.message) ? response.message : 'Erro ao registrar ocorrência.';
+                    profError.style.display = 'block';
+                }
+            } catch (error) {
+                profError.textContent = 'Erro de rede ao enviar. Verifique conexão ou CORS.';
+                profError.style.display = 'block';
+            } finally {
+                btnRegistrarProfessor.disabled = false;
+                btnRegistrarProfessor.textContent = 'Registrar Ocorrência (Professor)';
+            }
+        });
+
+        function resetProfessorForm() {
+            professorNomeSelect.value = '';
+            professorTurmaSelect.value = '';
+            alunoOcorrenciaSelect.value = '';
+            dataOcorrencia.value = new Date().toISOString().split('T')[0];
+            descricaoOcorrencia.value = '';
+            document.querySelectorAll('input[name="irregularidades"]:checked')
+                .forEach(input => input.checked = false);
+        }
+
+        // Sistema de login
+        btnLogin.addEventListener('click', () => {
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value.trim();
+
+            if (email === 'gestao@escola.com' && password === 'gestao123') {
+                showGestaoInterface(email);
+            } else if (email === 'professor@escola.com' && password === 'prof123') {
+                showProfessorInterface(email);
+            } else {
+                alert('E-mail ou senha incorretos. Use as contas de demonstração ou credenciais válidas.');
+            }
+        });
+
+        btnLogout.addEventListener('click', logout);
+
+        // Inicialização
+        document.addEventListener('DOMContentLoaded', async () => {
+            // Definir data padrão
+            dataOcorrencia.value = new Date().toISOString().split('T')[0];
+            
+            // Configurar evento para campo de classificação
+            classificacao.addEventListener('change', toggleSuspensionField);
+
+            // Carregar dados iniciais
+            await Promise.allSettled([fetchClasses(), fetchTeachers()]);
+            
+            // Verificar se os dados foram carregados
+            if (!CLASSES.length) {
+                serieSelect.innerHTML = '<option value="">Nenhuma turma carregada</option>';
+                professorTurmaSelect.innerHTML = '<option value="">Nenhuma turma carregada</option>';
+            }
+            
+            if (!TEACHERS.length) {
+                professorSelect.innerHTML = '<option value="">Nenhum professor carregado</option>';
+                professorNomeSelect.innerHTML = '<option value="">Nenhum professor carregado</option>';
+            }
+        });
+
+        // Tratamento de erros globais
+        window.addEventListener('error', (event) => {
+            console.error('Erro não tratado:', event.error || event.message);
+        });
+    </script>
+</body>
+</html>
